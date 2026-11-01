@@ -3,17 +3,17 @@ MRuby::Gem::Specification.new('mruby-scintilla-gtk') do |spec|
   spec.authors = 'masahino'
   spec.cc.flags << '-DGTK -DSCI_LEXER'
   spec.add_dependency 'mruby-scintilla-base', github: 'masahino/mruby-scintilla-base'
-  spec.version = '5.6.7'
+  spec.version = '5.6.8'
 
   def spec.download_scintilla
     return if @scintilla_download_configured
 
     @scintilla_download_configured = true
     require 'open-uri'
-    scintilla_ver = '567'
+    scintilla_ver = '568'
 
     scintilla_url = "https://scintilla.org/scintilla#{scintilla_ver}.tgz"
-    scintilla_build_root = "#{build_dir}/scintilla/"
+    scintilla_build_root = "#{build_dir}/scintilla-#{scintilla_ver}/"
     scintilla_dir = "#{scintilla_build_root}/scintilla"
     scintilla_a = "#{scintilla_dir}/bin/scintilla.a"
     scintilla_h = "#{scintilla_dir}/include/Scintilla.h"
@@ -30,8 +30,9 @@ MRuby::Gem::Specification.new('mruby-scintilla-gtk') do |spec|
       raise "#{scintilla_h} not produced" unless File.exist?(scintilla_h)
     end
 
+    debug_option = build.debug_enabled? ? 'DEBUG=1' : ''
     file scintilla_a => scintilla_h do
-      sh %Q{(cd #{scintilla_dir}/gtk && make GTK3=1 CXX=#{build.cxx.command} AR=#{build.archiver.command})}
+      sh %Q{(cd #{scintilla_dir}/gtk && make GTK3=1 CXX=#{build.cxx.command} AR=#{build.archiver.command} #{debug_option})}
     end
 
     [cc, cxx, objc, mruby.cc, mruby.cxx, mruby.objc].each do |compiler|
