@@ -13,7 +13,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev pkg-config  
+          sudo apt-get install -y libgtk-3-dev pkg-config xvfb
       - name: Ruby version
         run: ruby -v
       - name: Compiler version
@@ -21,4 +21,4 @@ jobs:
       - name: Build
         run: rake
       - name: Test
-        run: rake test
+        run: xvfb-run -a rake test
