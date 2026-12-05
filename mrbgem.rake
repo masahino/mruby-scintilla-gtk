@@ -10,7 +10,7 @@ MRuby::Gem::Specification.new('mruby-scintilla-gtk') do |spec|
 
     @scintilla_download_configured = true
     require 'open-uri'
-    scintilla_ver = '568'
+    scintilla_ver = '570'
 
     scintilla_url = "https://scintilla.org/scintilla#{scintilla_ver}.tgz"
     scintilla_build_root = "#{build_dir}/scintilla-#{scintilla_ver}/"
