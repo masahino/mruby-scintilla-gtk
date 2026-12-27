@@ -235,9 +235,9 @@ mrb_scintilla_gtk_send_message_get_line(mrb_state *mrb, mrb_value self)
   mrb_int line, len;
 
   mrb_get_args(mrb, "i", &line);
-  len = scintilla_send_message(sci, SCI_LINELENGTH, (uptr_t)line, (sptr_t)0);
+  len = scintilla_send_message(SCINTILLA(sci), SCI_LINELENGTH, (uptr_t)line, (sptr_t)0);
   text = (char *)mrb_malloc(mrb, sizeof(char) * len + 1);
-  scintilla_send_message(sci, SCI_GETLINE, (uptr_t)line, (sptr_t)text);
+  scintilla_send_message(SCINTILLA(sci), SCI_GETLINE, (uptr_t)line, (sptr_t)text);
   text[len] = '\0';
 
   return mrb_str_new_cstr(mrb, text);
@@ -257,7 +257,7 @@ mrb_scintilla_gtk_send_message_get_docpointer(mrb_state *mrb, mrb_value self)
   }
   struct mrb_scintilla_doc_data *doc = (struct mrb_scintilla_doc_data *)mrb_malloc(mrb, sizeof(struct mrb_scintilla_doc_data));
 
-  pdoc = scintilla_send_message(sci, i_message, (uptr_t)w_param, (sptr_t)l_param);
+  pdoc = scintilla_send_message(SCINTILLA(sci), i_message, (uptr_t)w_param, (sptr_t)l_param);
   if (pdoc == 0) {
     return mrb_nil_value();
   } else {
@@ -276,10 +276,10 @@ mrb_scintilla_gtk_send_message_set_docpointer(mrb_state *mrb, mrb_value self)
 
   mrb_get_args(mrb, "io", &i_message, &doc_obj);
   if (mrb_nil_p(doc_obj) || mrb_integer_p(doc_obj)) {
-    ret = scintilla_send_message(sci, i_message, 0, (sptr_t)0);
+    ret = scintilla_send_message(SCINTILLA(sci), i_message, 0, (sptr_t)0);
   } else {
     doc = (struct mrb_scintilla_doc_data *)DATA_PTR(doc_obj);
-    ret = scintilla_send_message(sci, i_message, 0, doc->pdoc);
+    ret = scintilla_send_message(SCINTILLA(sci), i_message, 0, doc->pdoc);
   }
   return mrb_fixnum_value(ret);
 }
@@ -294,10 +294,10 @@ mrb_scintilla_gtk_send_message_set_pointer(mrb_state *mrb, mrb_value self)
 
   mrb_get_args(mrb, "io", &i_message, &cptr_obj);
   if (mrb_nil_p(cptr_obj) || mrb_integer_p(cptr_obj)) {
-    ret = scintilla_send_message(sci, i_message, 0, (sptr_t)0);
+    ret = scintilla_send_message(SCINTILLA(sci), i_message, 0, (sptr_t)0);
   } else if (mrb_cptr_p(cptr_obj)){
 
-    ret = scintilla_send_message(sci, i_message, 0, (sptr_t)mrb_cptr(cptr_obj));
+    ret = scintilla_send_message(SCINTILLA(sci), i_message, 0, (sptr_t)mrb_cptr(cptr_obj));
   } else {
     return mrb_nil_value();
   }
